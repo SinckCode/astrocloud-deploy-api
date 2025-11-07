@@ -1,7 +1,7 @@
 // src/controllers/mainController.js
 const { exec } = require('child_process');
 
-const SECRET = 'a98f3hT97hfd23HFh90+++ffd392_HFD';
+const SECRET = process.env.DEPLOY_SECRET || 'cambia_este_token_super_secreto';
 
 exports.deploy = (req, res) => {
   const auth = req.headers['authorization'] || '';
