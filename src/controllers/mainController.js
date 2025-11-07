@@ -8,16 +8,17 @@ exports.deploy = (req, res) => {
   const token = auth.replace(/^Bearer\s*/i, '').trim();
 
   console.log('🔐 Auth recibido:', auth);
-  console.log('🧼 Token limpio:', token);
+  console.log('🧼 Token limpio:', `"${token}"`);
+  console.log('🔑 SECRET desde .env:', `"${SECRET}"`);
+  console.log('📏 token length:', token.length, 'secret length:', SECRET.length);
 
   if (token !== SECRET) {
     return res.status(403).send('Acceso no autorizado');
   }
 
-  // Rutas específicas de AstroCloud
   const REPO_PATH = '/home/onesto/AstroCloudWeb';
   const DEST_PATH = '/var/www/astrocloud';
-  const USE_PM2 = false; // solo frontend estático
+  const USE_PM2 = false;
 
   const commands = [
     `cd ${REPO_PATH}`,
